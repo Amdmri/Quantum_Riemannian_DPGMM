@@ -1,0 +1,13 @@
+# QR-AVDP-GMM - Python dependencies
+# Install with:  pip install -r requirements.txt
+# (For a CUDA build of PyTorch, follow https://pytorch.org/get-started/locally/ first.)
+
+# Model and Riemannian / quantum-circuit simulation (pure PyTorch, double precision)
+torch>=2.0
+# Feature extraction (ResNet-50 option; DINOv2 is loaded via torch.hub)
+torchvision>=0.15
+
+numpy>=1.23
+scipy>=1.9            # Wilcoxon test, Hungarian matching
+scikit-learn>=1.2     # StandardScaler, PCA, ARI, NMI
+opencv-python>=4.7    # image loading and resizing

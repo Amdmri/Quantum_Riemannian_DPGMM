@@ -1,0 +1,50 @@
+TABLE 4 - EFFECTS on the SYNTHETIC Gaussian mixture (K_true = 10, N = 2000 (+1000 test), separation 6.0, condition number 100); mean +- sd over 5 independent samples
+  cells: mean paired difference | pairs better / pairs | Wilcoxon p | [mark];  verdict from the pooled column
+
+A1. RIEMANNIAN vs EUCLIDEAN M-STEP, with the CLOSED-FORM E-STEP  (main result)   [pairs per D = KD-tree x runs = 10; same data, same KD-tree]
+  Quantity                                                  D = 16                      D = 32                      D = 64               all D (pooled)  verdict
+  ------------------------------------  --------------------------  --------------------------  --------------------------  ---------------------------  -------
+  Free energy (lower = better optimum)    -52.9 5/10 p=0.062 [(+)]   -319.7 7/10 p=0.055 [(+)]  -1289.4 3/10 p=0.250 [(+)]     -554.0 15/30 p=0.002 [+]  YES    
+  ARI                                   +0.0043 3/10 p=0.438 [(+)]  +0.0080 5/10 p=0.945 [(+)]  +0.0554 3/10 p=0.250 [(+)]  +0.0225 11/30 p=0.196 [(+)]  TREND  
+  NMI                                   +0.0032 4/10 p=0.188 [(+)]  +0.0082 5/10 p=0.641 [(+)]  +0.0180 3/10 p=0.250 [(+)]    +0.0098 12/30 p=0.039 [+]  YES    
+  Accuracy                              +0.0076 4/10 p=0.188 [(+)]  +0.0085 5/10 p=0.984 [(+)]  +0.0400 3/10 p=0.250 [(+)]  +0.0187 12/30 p=0.074 [(+)]  TREND  
+  Purity                                +0.0091 3/10 p=0.312 [(+)]    +0.0157 7/10 p=0.039 [+]  +0.0090 3/10 p=0.250 [(+)]    +0.0113 13/30 p=0.003 [+]  YES    
+  Covariance error (lower)                 -0.003 3/10 p=1.000 [0]   -0.212 5/10 p=0.383 [(+)]   -0.319 3/10 p=0.250 [(+)]   -0.178 11/30 p=0.093 [(+)]  TREND  
+  Mean error (lower)                     -0.016 5/10 p=0.094 [(+)]   -0.043 6/10 p=0.461 [(+)]   -0.108 3/10 p=0.250 [(+)]     -0.056 13/30 p=0.015 [+]  YES    
+  Test LL gap to truth (higher)          +0.009 4/10 p=0.438 [(+)]   +0.156 6/10 p=0.461 [(+)]   +0.885 3/10 p=0.250 [(+)]     +0.350 13/30 p=0.044 [+]  YES    
+  Run time Riemannian / Euclidean                          x 12.91                      x 7.88                      x 7.36                       x 9.39  COST   
+  Active K (Riemannian - Euclidean)             -0.30 1/10 p=0.500          -0.20 1/10 p=0.750          +0.40 2/10 p=0.500           -0.03 4/30 p=0.958  INFO   
+
+A2. RIEMANNIAN vs EUCLIDEAN M-STEP, with the PQC E-STEP   [pairs per D = KD-tree x runs = 10; same data, same KD-tree]
+  Quantity                                                  D = 16                      D = 32                    D = 64               all D (pooled)  verdict      
+  ------------------------------------  --------------------------  --------------------------  ------------------------  ---------------------------  -------------
+  Free energy (lower = better optimum)   +268.1 4/10 p=0.432 [(-)]    +1826.0 2/10 p=0.027 [-]     +0.0 0/10 p=1.000 [0]      +698.0 6/30 p=0.017 [-]  WORSE        
+  ARI                                   -0.0664 3/10 p=0.160 [(-)]    -0.1835 1/10 p=0.037 [-]  +0.0000 0/10 p=1.000 [0]     -0.0833 4/30 p=0.010 [-]  WORSE        
+  NMI                                     +0.0016 5/10 p=0.922 [0]    -0.1313 2/10 p=0.049 [-]  +0.0000 0/10 p=1.000 [0]   -0.0433 7/30 p=0.073 [(-)]  WORSE (trend)
+  Accuracy                              -0.0093 6/10 p=1.000 [(+)]    -0.1219 1/10 p=0.049 [-]  +0.0000 0/10 p=1.000 [0]     -0.0437 7/30 p=0.044 [-]  WORSE        
+  Purity                                  +0.0412 9/10 p=0.010 [+]  +0.0005 4/10 p=0.922 [(-)]  +0.0000 0/10 p=1.000 [0]  +0.0139 13/30 p=0.057 [(+)]  TREND        
+  Covariance error (lower)               -0.223 7/10 p=0.160 [(+)]   +0.843 2/10 p=0.084 [(-)]   +0.000 0/10 p=1.000 [0]    +0.207 9/30 p=0.279 [(-)]  WORSE (trend)
+  Mean error (lower)                       -0.088 5/10 p=0.432 [0]     +0.395 1/10 p=0.037 [-]   +0.000 0/10 p=1.000 [0]    +0.102 6/30 p=0.179 [(-)]  WORSE (trend)
+  Test LL gap to truth (higher)          +0.172 7/10 p=0.232 [(+)]   -1.257 2/10 p=0.105 [(-)]   -0.000 0/10 p=1.000 [0]    -0.362 9/30 p=0.391 [(-)]  WORSE (trend)
+  Run time Riemannian / Euclidean                           x 1.73                      x 1.64                    x 3.01                       x 2.13  COST         
+  Active K (Riemannian - Euclidean)             -0.50 2/10 p=0.531          -1.20 1/10 p=0.090        +0.00 0/10 p=1.000           -0.57 3/30 p=0.028  INFO         
+
+B. PQC E-STEP vs CLOSED-FORM E-STEP   [pairs per D = KD-tree x M-step x runs = 20; same data, same KD-tree, same M-step]
+  Quantity                                               D = 16                    D = 32                    D = 64            all D (pooled)  verdict
+  -----------------------------------  ------------------------  ------------------------  ------------------------  ------------------------  -------
+  Free energy (lower; PQC incl. gap)   +4842.1 0/20 p=0.000 [-]  +7905.6 1/20 p=0.000 [-]  +8869.7 0/20 p=0.005 [-]  +7205.8 1/60 p=0.000 [-]  WORSE  
+  ARI                                  -0.4073 0/20 p=0.000 [-]  -0.4748 0/20 p=0.000 [-]  -0.4712 0/20 p=0.005 [-]  -0.4511 0/60 p=0.000 [-]  WORSE  
+  NMI                                  -0.2211 0/20 p=0.000 [-]  -0.3222 0/20 p=0.000 [-]  -0.4892 0/20 p=0.005 [-]  -0.3442 0/60 p=0.000 [-]  WORSE  
+  Accuracy                             -0.3085 0/20 p=0.000 [-]  -0.3828 0/20 p=0.000 [-]  -0.4059 0/20 p=0.005 [-]  -0.3657 0/60 p=0.000 [-]  WORSE  
+  Purity                               -0.0987 1/20 p=0.000 [-]  -0.1451 0/20 p=0.000 [-]  -0.2076 0/20 p=0.005 [-]  -0.1505 1/60 p=0.000 [-]  WORSE  
+  Covariance error (lower)              +2.881 0/20 p=0.000 [-]   +3.318 0/20 p=0.000 [-]   +3.137 0/20 p=0.005 [-]   +3.112 0/60 p=0.000 [-]  WORSE  
+  Mean error (lower)                    +1.080 0/20 p=0.000 [-]   +1.328 0/20 p=0.000 [-]   +1.210 0/20 p=0.005 [-]   +1.206 0/60 p=0.000 [-]  WORSE  
+  Test LL gap to truth (higher)         -2.601 0/20 p=0.000 [-]   -5.236 0/20 p=0.000 [-]   -8.709 0/20 p=0.005 [-]   -5.515 0/60 p=0.000 [-]  WORSE  
+  Amortization gap per point (PQC)                        0.509                     0.731                     0.000                     0.413  COST   
+  Posterior params: PQC vs mean-field               48 vs 23300               38 vs 21200               22 vs 12600               36 vs 19033  GAIN   
+  Run time PQC / closed-form                             x 6.79                    x 4.71                    x 3.66                    x 5.05  COST   
+
+  Marks: [+] clear gain (p < 0.05, or better in all pairs with >= 5 pairs)  [(+)] gain, not
+         significant  [0] no effect  [(-)] loss, not significant  [-] clear loss.
+  With few pairs per D (fewer than 6) a single dimension cannot reach p < 0.05; use the pooled
+  column or a larger N_RUNS.

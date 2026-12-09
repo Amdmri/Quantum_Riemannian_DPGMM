@@ -1,0 +1,222 @@
+====================================================================================================================================
+SuroTex (dinov2_vits14 features) - greedy KD-tree VDPGM, initial_K=1, learned alpha, prior Gamma(1.0, 1.0)
+====================================================================================================================================
+
+EXPERIMENT R1 - convergence, per-M-step gain, held-out likelihood (10 paired train/test splits, test fraction 20%, init 'pc')
+
+  D = 16  (explained variance 65.3 %)
+                                          RIEMANNIAN               CLOSED-FORM
+  VB iters (main)                      213.4 +- 18.4             235.4 +- 22.4
+  VB iters / phase                      3.67 +- 0.07              4.13 +- 0.19
+  VB iters (total)                   5573.4 +- 476.1           5495.4 +- 537.3
+  M-steps                            5574.4 +- 476.1           5496.4 +- 537.3
+  Time (s)                          199.03 +- 114.73            84.76 +- 76.97
+  Free energy (train)              103245.7 +- 439.4         103863.5 +- 522.1
+  Test log-lik / point              -22.852 +- 0.231          -23.001 +- 0.268
+  Active K                             56.10 +- 4.36             55.70 +- 4.92
+  median log10 cond                     1.72 +- 0.06              1.75 +- 0.08
+  ARI (train)                       0.7350 +- 0.0238          0.7127 +- 0.0269
+  NMI (train)                       0.8785 +- 0.0066          0.8709 +- 0.0085
+  Paired R - CF:
+    Free energy (lower better) : -617.82  (better 8 / tie 0 / worse 2, p=0.0098)
+    Test log-lik (higher)      : +0.1483  (better 7 / tie 0 / worse 3, p=0.0840)
+    VB iters main (lower)      : -22.00  (better 9 / tie 0 / worse 1, p=0.0293)
+    VB iters / phase (lower)   : -0.453  (better 10 / tie 0 / worse 0, p=0.0020)
+    Time (lower)               : +114.27  (better 0 / tie 0 / worse 10, p=0.0020)
+    ARI (higher)               : +0.0223  (better 8 / tie 0 / worse 2, p=0.0645)
+  Riemannian M-steps: 55744 refinements, improved in 7.3 %, gain of F* per M-step 1.3244 nats (median 0.0000, max 1477.9703)
+
+  D = 32  (explained variance 81.1 %)
+                                          RIEMANNIAN               CLOSED-FORM
+  VB iters (main)                      179.3 +- 20.3             176.7 +- 14.9
+  VB iters / phase                      3.43 +- 0.10              3.51 +- 0.05
+  VB iters (total)                   4949.3 +- 474.3           4756.7 +- 420.3
+  M-steps                            4950.3 +- 474.3           4757.7 +- 420.3
+  Time (s)                           129.46 +- 18.84            50.97 +- 10.47
+  Free energy (train)              172571.9 +- 735.8         174431.1 +- 850.1
+  Test log-lik / point              -36.346 +- 0.330          -36.818 +- 0.348
+  Active K                             51.20 +- 3.88             50.00 +- 3.77
+  median log10 cond                     1.99 +- 0.10              2.11 +- 0.06
+  ARI (train)                       0.7138 +- 0.0334          0.6683 +- 0.0320
+  NMI (train)                       0.8733 +- 0.0103          0.8544 +- 0.0102
+  Paired R - CF:
+    Free energy (lower better) : -1859.25  (better 10 / tie 0 / worse 0, p=0.0020)
+    Test log-lik (higher)      : +0.4718  (better 8 / tie 0 / worse 2, p=0.0195)
+    VB iters main (lower)      : +2.60  (better 4 / tie 0 / worse 6, p=0.5547)
+    VB iters / phase (lower)   : -0.085  (better 10 / tie 0 / worse 0, p=0.0020)
+    Time (lower)               : +78.49  (better 0 / tie 0 / worse 10, p=0.0020)
+    ARI (higher)               : +0.0455  (better 8 / tie 0 / worse 2, p=0.0195)
+  Riemannian M-steps: 49503 refinements, improved in 2.0 %, gain of F* per M-step 1.7107 nats (median 0.0000, max 2727.0738)
+
+  D = 64  (explained variance 90.5 %)
+                                          RIEMANNIAN               CLOSED-FORM
+  VB iters (main)                        87.9 +- 7.6               86.8 +- 5.1
+  VB iters / phase                      3.14 +- 0.05              3.14 +- 0.07
+  VB iters (total)                   2437.9 +- 274.2           2396.8 +- 147.7
+  M-steps                            2438.9 +- 274.2           2397.8 +- 147.7
+  Time (s)                            93.21 +- 16.44             39.70 +- 4.42
+  Free energy (train)             307638.0 +- 2017.8        308925.5 +- 1957.1
+  Test log-lik / point              -63.835 +- 0.809          -64.140 +- 0.515
+  Active K                             28.00 +- 2.67             27.60 +- 1.43
+  median log10 cond                     2.48 +- 0.06              2.48 +- 0.04
+  ARI (train)                       0.4533 +- 0.0280          0.4391 +- 0.0161
+  NMI (train)                       0.7682 +- 0.0130          0.7591 +- 0.0118
+  Paired R - CF:
+    Free energy (lower better) : -1287.49  (better 9 / tie 0 / worse 1, p=0.0195)
+    Test log-lik (higher)      : +0.3054  (better 9 / tie 0 / worse 1, p=0.0840)
+    VB iters main (lower)      : +1.10  (better 3 / tie 2 / worse 5, p=0.6406)
+    VB iters / phase (lower)   : -0.002  (better 4 / tie 2 / worse 4, p=1.0000)
+    Time (lower)               : +53.51  (better 0 / tie 0 / worse 10, p=0.0020)
+    ARI (higher)               : +0.0143  (better 9 / tie 0 / worse 1, p=0.0645)
+  Riemannian M-steps: 24389 refinements, improved in 99.4 %, gain of F* per M-step 1.4438 nats (median 0.0003, max 4751.1020)
+
+EXPERIMENT R2 - stability across initialisations (all 5000 images, init 'rnd', 10 seeds, same seed for both M-steps)
+
+  D = 16
+                                          RIEMANNIAN               CLOSED-FORM
+  Free energy                      126529.7 +- 558.7         127319.5 +- 751.7
+  ARI                               0.7527 +- 0.0276          0.7208 +- 0.0334
+  NMI                               0.8836 +- 0.0076          0.8735 +- 0.0098
+  Active K                             58.20 +- 4.10             53.60 +- 4.40
+  Time (s)                          547.98 +- 278.18           156.41 +- 78.90
+  spread of Free energy: range R 1592 vs CF 2309; sd R 558.7 vs CF 751.7
+  spread of ARI        : range R 0.09059 vs CF 0.09805; sd R 0.02759 vs CF 0.03338
+  spread of Active K   : range R 15 vs CF 15; sd R 4.104 vs CF 4.402
+  Paired R - CF: free energy -789.74  (better 7 / tie 0 / worse 3, p=0.0645)
+                 ARI         +0.0320  (better 7 / tie 0 / worse 3, p=0.0371)
+
+  D = 32
+                                          RIEMANNIAN               CLOSED-FORM
+  Free energy                     212890.7 +- 1930.4        215391.5 +- 3364.4
+  ARI                               0.6846 +- 0.0499          0.6452 +- 0.0536
+  NMI                               0.8601 +- 0.0173          0.8440 +- 0.0202
+  Active K                             50.60 +- 5.25             49.30 +- 7.21
+  Time (s)                          579.12 +- 233.68          130.43 +- 113.46
+  spread of Free energy: range R 6729 vs CF 1.131e+04; sd R 1930 vs CF 3364
+  spread of ARI        : range R 0.1639 vs CF 0.18; sd R 0.04985 vs CF 0.05355
+  spread of Active K   : range R 16 vs CF 27; sd R 5.254 vs CF 7.212
+  Paired R - CF: free energy -2500.76  (better 8 / tie 0 / worse 2, p=0.1055)
+                 ARI         +0.0394  (better 7 / tie 0 / worse 3, p=0.1309)
+
+  D = 64
+                                          RIEMANNIAN               CLOSED-FORM
+  Free energy                     382633.6 +- 3574.4        386390.9 +- 3872.6
+  ARI                               0.5054 +- 0.0535          0.4662 +- 0.0287
+  NMI                               0.7787 +- 0.0258          0.7597 +- 0.0142
+  Active K                             35.50 +- 4.45             33.90 +- 4.04
+  Time (s)                           224.26 +- 51.55            48.88 +- 13.33
+  spread of Free energy: range R 1.317e+04 vs CF 1.416e+04; sd R 3574 vs CF 3873
+  spread of ARI        : range R 0.1821 vs CF 0.08878; sd R 0.05353 vs CF 0.02869
+  spread of Active K   : range R 14 vs CF 13; sd R 4.453 vs CF 4.04
+  Paired R - CF: free energy -3757.30  (better 8 / tie 0 / worse 2, p=0.0273)
+                 ARI         +0.0392  (better 7 / tie 0 / worse 3, p=0.1309)
+
+EXPERIMENT Q - amortized posterior on held-out images (5 splits, M-step closed_form, 4 qubits / input features, 3 layers, shots=0)
+
+  D = 16
+                                       CLOSED_FORM                       PQC                       MLP                    LINEAR
+  Free energy (train)            103969.9 +- 674.1        135626.3 +- 5452.4        144340.1 +- 2489.1        127216.2 +- 4231.6
+  Gap / point (train)             0.0000 +- 0.0000          0.3050 +- 0.2236          0.2775 +- 0.2413          0.8090 +- 0.5177
+  Gap / point (test)              0.0000 +- 0.0000          4.9841 +- 1.7780          2.8563 +- 1.8470          3.5486 +- 1.3924
+  Agree with r* (test)            1.0000 +- 0.0000          0.8738 +- 0.0183          0.8904 +- 0.0572          0.9084 +- 0.0026
+  ARI (train)                     0.7090 +- 0.0297          0.1611 +- 0.0547          0.0864 +- 0.0132          0.2576 +- 0.0798
+  ARI (test)                      0.8008 +- 0.0410          0.1570 +- 0.0590          0.0810 +- 0.0111          0.2559 +- 0.0754
+  NMI (test)                      0.9263 +- 0.0127          0.5660 +- 0.0799          0.4558 +- 0.0238          0.6746 +- 0.0591
+  Acc (test)                      0.8404 +- 0.0325          0.1550 +- 0.0357          0.0904 +- 0.0100          0.2344 +- 0.0548
+  Active K                           57.20 +- 6.61              7.80 +- 1.79              4.60 +- 0.55             11.80 +- 2.77
+  Posterior params                 234400 +- 28369                   56 +- 9                  81 +- 50                236 +- 234
+  Assign us / point                  16.93 +- 2.16              1.19 +- 0.06              0.33 +- 0.09              0.51 +- 0.35
+  Train time (s)                    52.74 +- 10.54            50.26 +- 27.96              4.47 +- 1.17            62.71 +- 31.33
+  Paired PQC - MLP        : gap/pt test +2.1278  (better 1 / tie 0 / worse 4, p=0.1250)
+                           ARI test    +0.0760  (better 4 / tie 0 / worse 1, p=0.1250)
+  Paired PQC - LINEAR     : gap/pt test +1.4355  (better 1 / tie 0 / worse 4, p=0.1250)
+                           ARI test    -0.0989  (better 1 / tie 0 / worse 4, p=0.1250)
+  Paired PQC - CLOSED_FORM: gap/pt test +4.9841  (better 0 / tie 0 / worse 5, p=0.0625)
+                           ARI test    -0.6438  (better 0 / tie 0 / worse 5, p=0.0625)
+  (closed_form 'params' = N_train x K stored responsibilities; its 'Assign us' = closed-form r*(z|x) of new points, cost O(K D^2) per point)
+
+  D = 32
+                                       CLOSED_FORM                       PQC                       MLP                    LINEAR
+  Free energy (train)            174893.3 +- 768.3        218158.1 +- 8158.5       235754.3 +- 26261.8        207434.3 +- 1631.3
+  Gap / point (train)             0.0000 +- 0.0000          1.1818 +- 0.9129          0.6812 +- 0.6948          1.3134 +- 0.2878
+  Gap / point (test)              0.0000 +- 0.0000          7.1120 +- 1.8872          7.7647 +- 6.4878          4.2959 +- 0.3777
+  Agree with r* (test)            1.0000 +- 0.0000          0.9068 +- 0.0078          0.8654 +- 0.0418          0.9142 +- 0.0095
+  ARI (train)                     0.6545 +- 0.0405          0.1779 +- 0.0695          0.1111 +- 0.0644          0.2454 +- 0.0335
+  ARI (test)                      0.7334 +- 0.0362          0.1731 +- 0.0672          0.1052 +- 0.0608          0.2472 +- 0.0313
+  NMI (test)                      0.9088 +- 0.0102          0.5916 +- 0.0695          0.4686 +- 0.1170          0.6764 +- 0.0250
+  Acc (test)                      0.7942 +- 0.0256          0.1708 +- 0.0452          0.1096 +- 0.0551          0.2246 +- 0.0222
+  Active K                           49.60 +- 5.13              8.60 +- 2.30              5.60 +- 2.70             11.40 +- 1.14
+  Posterior params                 202400 +- 20513                  95 +- 85                  67 +- 18                366 +- 167
+  Assign us / point                  16.51 +- 3.89              1.24 +- 0.25              0.26 +- 0.04              0.55 +- 0.19
+  Train time (s)                     49.47 +- 7.53            69.77 +- 39.83            12.75 +- 15.61            76.16 +- 34.00
+  Paired PQC - MLP        : gap/pt test -0.6527  (better 2 / tie 0 / worse 3, p=0.8125)
+                           ARI test    +0.0679  (better 3 / tie 0 / worse 2, p=0.3125)
+  Paired PQC - LINEAR     : gap/pt test +2.8161  (better 0 / tie 0 / worse 5, p=0.0625)
+                           ARI test    -0.0741  (better 2 / tie 0 / worse 3, p=0.3125)
+  Paired PQC - CLOSED_FORM: gap/pt test +7.1120  (better 0 / tie 0 / worse 5, p=0.0625)
+                           ARI test    -0.5603  (better 0 / tie 0 / worse 5, p=0.0625)
+  (closed_form 'params' = N_train x K stored responsibilities; its 'Assign us' = closed-form r*(z|x) of new points, cost O(K D^2) per point)
+
+  D = 64
+                                       CLOSED_FORM                       PQC                       MLP                    LINEAR
+  Free energy (train)           309668.7 +- 2324.9       349394.1 +- 11407.3       385566.2 +- 37949.3       350694.9 +- 14913.4
+  Gap / point (train)             0.0000 +- 0.0000          1.3080 +- 0.5698          0.6400 +- 0.5939          1.1779 +- 0.7790
+  Gap / point (test)              0.0000 +- 0.0000         14.4303 +- 3.2557          8.9147 +- 7.3333         10.0930 +- 2.2720
+  Agree with r* (test)            1.0000 +- 0.0000          0.8954 +- 0.0076          0.9092 +- 0.0248          0.9088 +- 0.0270
+  ARI (train)                     0.4331 +- 0.0211          0.1735 +- 0.0363          0.1006 +- 0.0696          0.1704 +- 0.0556
+  ARI (test)                      0.4892 +- 0.0236          0.1687 +- 0.0327          0.0976 +- 0.0679          0.1738 +- 0.0542
+  NMI (test)                      0.8187 +- 0.0120          0.5864 +- 0.0393          0.4469 +- 0.1394          0.5955 +- 0.0694
+  Acc (test)                      0.5188 +- 0.0315          0.1628 +- 0.0259          0.0992 +- 0.0552          0.1632 +- 0.0445
+  Active K                           27.20 +- 1.64              8.20 +- 1.30              5.00 +- 2.83              8.20 +- 2.28
+  Posterior params                  112800 +- 6573                  94 +- 42                  58 +- 12                  99 +- 92
+  Assign us / point                  13.19 +- 0.84              1.18 +- 0.13              0.24 +- 0.03              0.28 +- 0.15
+  Train time (s)                     32.07 +- 3.62            62.22 +- 25.53            10.17 +- 11.64            43.74 +- 23.05
+  Paired PQC - MLP        : gap/pt test +5.5156  (better 2 / tie 0 / worse 3, p=0.3125)
+                           ARI test    +0.0711  (better 4 / tie 0 / worse 1, p=0.1875)
+  Paired PQC - LINEAR     : gap/pt test +4.3374  (better 1 / tie 0 / worse 4, p=0.1250)
+                           ARI test    -0.0051  (better 3 / tie 0 / worse 2, p=0.8125)
+  Paired PQC - CLOSED_FORM: gap/pt test +14.4303  (better 0 / tie 0 / worse 5, p=0.0625)
+                           ARI test    -0.3206  (better 0 / tie 0 / worse 5, p=0.0625)
+  (closed_form 'params' = N_train x K stored responsibilities; its 'Assign us' = closed-form r*(z|x) of new points, cost O(K D^2) per point)
+
+Notes: free energies are only compared within pairs (same data, same D).
+       'better/tie/worse' counts and p-values: paired over seeds, Wilcoxon signed-rank.
+====================================================================================================================================
+
+=============================================================================================================================================
+OVERALL EFFECT  -  SuroTex, greedy KD-tree VDPGM (initial_K = 1, K chosen by the algorithm)
+Cells: mean paired difference | runs better / runs | Wilcoxon p | [mark];  last column = verdict over D
+=============================================================================================================================================
+
+A. RIEMANNIAN M-STEP vs CLOSED-FORM M-STEP   (R1: 10 train/test splits, init 'pc';  R2: 10 random inits, all images)
+                                                             D = 16                       D = 32                       D = 64  verdict       
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Better optimum: train F (lower)           -617.8 8/10 p=0.010 [+]    -1859.3 10/10 p=0.002 [+]     -1287.5 9/10 p=0.020 [+]  YES           
+  Generalisation: test log-lik/point      +0.148 7/10 p=0.084 [(+)]      +0.472 8/10 p=0.020 [+]    +0.305 9/10 p=0.084 [(+)]  PARTLY        
+  Fewer VB iterations per phase             -0.45 10/10 p=0.002 [+]      -0.08 10/10 p=0.002 [+]       -0.00 4/10 p=1.000 [0]  YES           
+  Clustering quality: ARI (pc init)      +0.0223 8/10 p=0.064 [(+)]     +0.0455 8/10 p=0.020 [+]   +0.0143 9/10 p=0.064 [(+)]  PARTLY        
+  Robust to random init: F (lower)        -789.7 7/10 p=0.064 [(+)]   -2500.8 8/10 p=0.105 [(+)]     -3757.3 8/10 p=0.027 [+]  PARTLY        
+  Robust to random init: ARI               +0.0320 7/10 p=0.037 [+]   +0.0394 7/10 p=0.131 [(+)]   +0.0392 7/10 p=0.131 [(+)]  PARTLY        
+  Stability of K: sd(R) / sd(CF)                          0.93  [0]                    0.73  [+]                    1.10  [0]  PARTLY        
+  Stability of ARI: sd(R) / sd(CF)                        0.83  [0]                    0.93  [0]                    1.87  [-]  WORSE         
+  Cost: run time R / CF                                      x 2.92                       x 2.63                       x 2.36  COST          
+
+B. PQC E-STEP (4 qubits, 3 layers) on held-out images   (Q: 5 train/test splits, M-step closed_form)
+                                                             D = 16                       D = 32                       D = 64  verdict       
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Test ARI vs MLP                         +0.0760 4/5 p=0.125 [(+)]    +0.0679 3/5 p=0.312 [(+)]    +0.0711 4/5 p=0.188 [(+)]  TREND         
+  Test gap/point vs MLP (lower)            +2.128 1/5 p=0.125 [(-)]     -0.653 2/5 p=0.812 [(-)]     +5.516 2/5 p=0.312 [(-)]  WORSE (trend) 
+  Test ARI vs linear                      -0.0989 1/5 p=0.125 [(-)]    -0.0741 2/5 p=0.312 [(-)]    -0.0051 3/5 p=0.812 [(+)]  NO EFFECT     
+  Test gap/point vs linear (lower)         +1.436 1/5 p=0.125 [(-)]       +2.816 0/5 p=0.062 [-]     +4.337 1/5 p=0.125 [(-)]  WORSE         
+  Test ARI vs closed-form                   -0.6438 0/5 p=0.062 [-]      -0.5603 0/5 p=0.062 [-]      -0.3206 0/5 p=0.062 [-]  WORSE         
+  Agreement with optimal r* (test)                   0.874 +- 0.018               0.907 +- 0.008               0.895 +- 0.008  INFO          
+  Amortization gap/point (test, nats)                  4.98 +- 1.78                 7.11 +- 1.89                14.43 +- 3.26  COST          
+  Compactness: params PQC / mean-field         56 / 234400 (1/4186)         95 / 202400 (1/2131)         94 / 112800 (1/1200)  GAIN          
+  Speed of assigning new points                      1.2 vs 16.9 us               1.2 vs 16.5 us               1.2 vs 13.2 us  PQC vs CF     
+  Cost: training time PQC / CF                               x 0.95                       x 1.51                       x 1.91  COST          
+
+Marks: [+] clear gain (p < 0.05, or better in all runs with >= 5 runs)   [(+)] gain, not significant
+       [0] no effect   [(-)] loss, not significant   [-] clear loss.   Verdict over D: YES = clear gain
+       in >= 2 dimensions, PARTLY = in 1, TREND = same direction everywhere but not significant.
+       Stability rows: ratio < 0.8 = Riemannian less variable [+], > 1.25 = more variable [-].
+=============================================================================================================================================

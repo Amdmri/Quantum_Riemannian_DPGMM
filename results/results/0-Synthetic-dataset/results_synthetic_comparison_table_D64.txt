@@ -1,0 +1,16 @@
+TABLE 3 - SYNTHETIC Gaussian mixture, D = 64 (K_true = 10, N = 2000 (+1000 test), separation 6.0, condition number 100)
+  greedy VDPGM, initial_K = 1, learned alpha, prior Gamma(1.0, 1.0); mean +- sd over 5 independent samples; PQC = 4 qubits, 3 layers
+  #  KD-tree  M-step      E-step          Active K        E[alpha]         Free energy          Gap/pt      Time (s)               Acc               ARI               NMI            Purity           CovErr         MeanErr            LL gap
+  -  -------  ----------  -----------  -----------  --------------  ------------------  --------------  ------------  ----------------  ----------------  ----------------  ----------------  ---------------  --------------  ----------------
+  1  yes      Riemannian  PQC           1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8  0.000 +- 0.000    9.8 +- 3.9  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  2  yes      Riemannian  closed-form   1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8               -    2.0 +- 1.1  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  3  yes      Euclidean   PQC           1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8  0.000 +- 0.000    2.6 +- 1.2  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  4  yes      Euclidean   closed-form   1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8               -    0.4 +- 0.2  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  5  no       Riemannian  PQC           1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8  0.000 +- 0.000  24.0 +- 11.0  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  6  no       Riemannian  closed-form  10.0 +- 0.0  1.241 +- 0.000   162072.8 +- 552.7               -  73.7 +- 36.6  0.9984 +- 0.0014  0.9977 +- 0.0021  0.9964 +- 0.0029  0.9975 +- 0.0022   6.055 +- 0.057  0.530 +- 0.026   -7.596 +- 0.113
+  7  no       Euclidean   PQC           1.0 +- 0.0  0.111 +- 0.000   181101.6 +- 184.8  0.000 +- 0.000  16.1 +- 14.5  0.1466 +- 0.0054  0.0000 +- 0.0000  0.0000 +- 0.0000  0.5733 +- 0.0027  12.648 +- 0.076  3.059 +- 0.065  -25.899 +- 0.095
+  8  no       Euclidean   closed-form   9.2 +- 1.1  1.134 +- 0.147  164651.6 +- 3413.5               -   10.1 +- 5.8  0.9184 +- 0.1073  0.8870 +- 0.1486  0.9605 +- 0.0471  0.9794 +- 0.0221   6.693 +- 0.858  0.747 +- 0.297   -9.367 +- 2.253
+  Gap/pt = amortization gap (F - F*) per point, PQC only. CovErr = affine-invariant distance of
+  matched true / estimated covariances, MeanErr = distance of matched means (lower = better);
+  LL gap = test log-likelihood per point minus the true log density (closer to 0 = better).
+  Free energies are comparable only between rows with the same KD-tree setting.

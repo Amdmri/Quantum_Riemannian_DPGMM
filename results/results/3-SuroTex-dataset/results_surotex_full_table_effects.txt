@@ -1,0 +1,41 @@
+TABLE 4 - EFFECTS on SuroTex (dinov2_vits14 features); mean +- sd over 5 runs, stratified 80% subsamples
+  cells: mean paired difference | pairs better / pairs | Wilcoxon p | [mark];  verdict from the pooled column
+
+A1. RIEMANNIAN vs EUCLIDEAN M-STEP, with the CLOSED-FORM E-STEP  (main result)   [pairs per D = KD-tree x runs = 10; same data, same KD-tree]
+  Quantity                                                  D = 16                      D = 32                      D = 64             all D (pooled)  verdict
+  ------------------------------------  --------------------------  --------------------------  --------------------------  -------------------------  -------
+  Free energy (lower = better optimum)     -553.0 9/10 p=0.037 [+]   -1125.1 10/10 p=0.002 [+]    -744.8 10/10 p=0.002 [+]   -807.6 29/30 p=0.000 [+]  YES    
+  ARI                                   +0.0214 7/10 p=0.131 [(+)]  +0.0287 8/10 p=0.084 [(+)]  +0.0088 9/10 p=0.064 [(+)]  +0.0196 24/30 p=0.002 [+]  YES    
+  NMI                                   +0.0086 7/10 p=0.064 [(+)]    +0.0128 9/10 p=0.004 [+]  +0.0058 9/10 p=0.064 [(+)]  +0.0090 25/30 p=0.000 [+]  YES    
+  Accuracy                                +0.0207 7/10 p=0.027 [+]    +0.0276 9/10 p=0.027 [+]  +0.0031 6/10 p=0.461 [(+)]  +0.0171 22/30 p=0.003 [+]  YES    
+  Purity                                  +0.0160 8/10 p=0.020 [+]   +0.0220 10/10 p=0.002 [+]  +0.0071 8/10 p=0.105 [(+)]  +0.0150 26/30 p=0.000 [+]  YES    
+  Run time Riemannian / Euclidean                           x 5.04                      x 4.89                      x 3.70                     x 4.54  COST   
+  Active K (Riemannian - Euclidean)             -0.50 4/10 p=0.969          +0.60 7/10 p=0.457          +0.20 4/10 p=0.719        +0.10 15/30 p=0.482  INFO   
+
+A2. RIEMANNIAN vs EUCLIDEAN M-STEP, with the PQC E-STEP   [pairs per D = KD-tree x runs = 10; same data, same KD-tree]
+  Quantity                                                  D = 16                      D = 32                       D = 64             all D (pooled)  verdict
+  ------------------------------------  --------------------------  --------------------------  ---------------------------  -------------------------  -------
+  Free energy (lower = better optimum)   +11843.5 0/10 p=0.002 [-]   +22109.0 1/10 p=0.006 [-]  +20919.6 2/10 p=0.064 [(-)]  +18290.7 3/30 p=0.000 [-]  WORSE  
+  ARI                                     -0.0978 0/10 p=0.002 [-]    -0.0737 2/10 p=0.027 [-]     -0.0366 2/10 p=0.049 [-]   -0.0694 4/30 p=0.000 [-]  WORSE  
+  NMI                                     -0.1328 0/10 p=0.002 [-]    -0.1005 2/10 p=0.037 [-]   -0.0423 2/10 p=0.160 [(-)]   -0.0919 4/30 p=0.000 [-]  WORSE  
+  Accuracy                                -0.0839 0/10 p=0.002 [-]    -0.0630 2/10 p=0.021 [-]     -0.0373 2/10 p=0.049 [-]   -0.0614 4/30 p=0.000 [-]  WORSE  
+  Purity                                -0.0273 4/10 p=0.105 [(-)]  -0.0298 2/10 p=0.105 [(-)]     -0.0241 2/10 p=0.049 [-]   -0.0271 8/30 p=0.001 [-]  WORSE  
+  Run time Riemannian / Euclidean                           x 0.44                      x 0.84                       x 1.53                     x 0.94  COST   
+  Active K (Riemannian - Euclidean)             -4.30 0/10 p=0.002          -3.20 1/10 p=0.027           -1.90 2/10 p=0.051         -3.13 3/30 p=0.000  INFO   
+
+B. PQC E-STEP vs CLOSED-FORM E-STEP   [pairs per D = KD-tree x M-step x runs = 20; same data, same KD-tree, same M-step]
+  Quantity                                                D = 16                     D = 32                     D = 64             all D (pooled)  verdict
+  -----------------------------------  -------------------------  -------------------------  -------------------------  -------------------------  -------
+  Free energy (lower; PQC incl. gap)   +36489.2 0/20 p=0.000 [-]  +56434.0 0/20 p=0.000 [-]  +64727.3 0/20 p=0.000 [-]  +52550.2 0/60 p=0.000 [-]  WORSE  
+  ARI                                   -0.6691 0/20 p=0.000 [-]   -0.6164 0/20 p=0.000 [-]   -0.3608 0/20 p=0.000 [-]   -0.5488 0/60 p=0.000 [-]  WORSE  
+  NMI                                   -0.3655 0/20 p=0.000 [-]   -0.3439 0/20 p=0.000 [-]   -0.2648 0/20 p=0.000 [-]   -0.3247 0/60 p=0.000 [-]  WORSE  
+  Accuracy                              -0.7176 0/20 p=0.000 [-]   -0.6835 0/20 p=0.000 [-]   -0.3777 0/20 p=0.000 [-]   -0.5929 0/60 p=0.000 [-]  WORSE  
+  Purity                                -0.3278 0/20 p=0.000 [-]   -0.3298 0/20 p=0.000 [-]   -0.1924 0/20 p=0.000 [-]   -0.2833 0/60 p=0.000 [-]  WORSE  
+  Amortization gap per image (PQC)                         1.003                      2.125                      3.567                      2.232  COST   
+  Posterior params: PQC vs mean-field              212 vs 224600              198 vs 197800              166 vs 114400              192 vs 178933  GAIN   
+  Run time PQC / closed-form                              x 4.94                     x 2.93                     x 2.81                     x 3.56  COST   
+
+  Marks: [+] clear gain (p < 0.05, or better in all pairs with >= 5 pairs)  [(+)] gain, not
+         significant  [0] no effect  [(-)] loss, not significant  [-] clear loss.
+  With few pairs per D (fewer than 6) a single dimension cannot reach p < 0.05; use the pooled
+  column or a larger N_RUNS.

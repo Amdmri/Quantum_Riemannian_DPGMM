@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# IDEs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets and cached features (download them from the links in README.md)
+data/
+datasets/
+Images/
+feature_cache/
+experiments/feature_cache/
+*.npz
+*.mat
+C-/
+
+# Experiment outputs
+results_*
+experiments/results_*
+
+# ...except the published results of the paper
+!results/**
